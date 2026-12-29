@@ -1,0 +1,29 @@
+### OrderFlow — requisições de exemplo
+### Suba a API com: dotnet run --project src/OrderFlow.Api
+@host = http://localhost:5080
+
+### Health check
+GET {{host}}/
+
+### Criar pedido (EVENT-DRIVEN) — responde na hora (202 Accepted)
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "customerEmail": "leonardo@example.com",
+  "items": [
+    { "sku": "TENIS-001", "name": "Tênis Runner", "quantity": 1, "unitPrice": 299.90 },
+    { "sku": "MEIA-010",  "name": "Meia Cano Alto", "quantity": 3, "unitPrice": 19.90 }
+  ]
+}
+
+### Criar pedido (SÍNCRONO) — só responde quando TUDO termina (para comparar)
+POST {{host}}/orders/sync
+Content-Type: application/json
+
+{
+  "customerEmail": "leonardo@example.com",
+  "items": [
+    { "sku": "TENIS-001", "name": "Tênis Runner", "quantity": 1, "unitPrice": 299.90 }
+  ]
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>html,body{margin:0;padding:0}</style></head>
+<body>
+<svg width="1240" height="720" viewBox="0 0 1240 720" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="720" fill="url(#bg)"/>
+
+  <!-- Título -->
+  <text x="48" y="58" font-size="36" font-weight="700" fill="#512BD4">OrderFlow</text>
+  <text x="48" y="90" font-size="17" fill="#475569">Processamento de Pedidos Event-Driven &#183; .NET 9 + Apache Kafka</text>
+
+  <!-- Cliente -->
+  <rect x="45" y="250" width="150" height="90" rx="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <text x="120" y="290" font-size="18" font-weight="600" fill="#1e293b" text-anchor="middle">Cliente</text>
+  <text x="120" y="314" font-size="13" fill="#475569" text-anchor="middle">HTTP</text>
+
+  <!-- API -->
+  <rect x="285" y="250" width="175" height="90" rx="12" fill="#512BD4"/>
+  <text x="372" y="289" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">OrderFlow.Api</text>
+  <text x="372" y="313" font-size="13" fill="#d8ccf7" text-anchor="middle">Producer</text>
+
+  <!-- Kafka -->
+  <rect x="545" y="238" width="190" height="114" rx="12" fill="#1e293b"/>
+  <rect x="545" y="238" width="8" height="114" rx="4" fill="#0ea5e9"/>
+  <text x="643" y="280" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">Apache Kafka</text>
+  <text x="643" y="306" font-size="13" fill="#94a3b8" text-anchor="middle">tópico</text>
+  <text x="643" y="326" font-size="14" font-weight="600" fill="#38bdf8" text-anchor="middle">orders.created</text>
+
+  <!-- Workers -->
+  <rect x="840" y="163" width="330" height="76" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="862" y="196" font-size="17" font-weight="700" fill="#14532d">📦 Inventory.Worker</text>
+  <text x="862" y="220" font-size="12.5" fill="#166534">grupo: inventory-service &#183; reserva estoque</text>
+
+  <rect x="840" y="256" width="330" height="76" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="862" y="289" font-size="17" font-weight="700" fill="#1e3a8a">✉️ Notification.Worker</text>
+  <text x="862" y="313" font-size="12.5" fill="#1d4ed8">grupo: notification-service &#183; envia e-mail</text>
+
+  <rect x="840" y="349" width="330" height="76" rx="12" fill="#fef9c3" stroke="#eab308" stroke-width="2"/>
+  <text x="862" y="382" font-size="17" font-weight="700" fill="#713f12">💳 Payment.Worker</text>
+  <text x="862" y="406" font-size="12.5" fill="#854d0e">grupo: payment-service &#183; autoriza pagamento</text>
+
+  <!-- DLT -->
+  <rect x="840" y="462" width="330" height="62" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+  <text x="862" y="490" font-size="16" font-weight="700" fill="#7f1d1d">☠ orders.created.DLT</text>
+  <text x="862" y="511" font-size="12.5" fill="#991b1b">mensagem que falhou N vezes → quarentena</text>
+
+  <!-- Setas fluxo principal -->
+  <line x1="196" y1="286" x2="283" y2="286" stroke="#334155" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="240" y="277" font-size="12.5" fill="#334155" text-anchor="middle">POST /orders</text>
+
+  <path d="M283,316 L198,316" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="240" y="335" font-size="12" fill="#16a34a" text-anchor="middle">202 Accepted (~ms)</text>
+
+  <line x1="461" y1="295" x2="543" y2="295" stroke="#334155" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="502" y="286" font-size="12" fill="#334155" text-anchor="middle">publica</text>
+  <text x="502" y="320" font-size="12" fill="#334155" text-anchor="middle">OrderCreated</text>
+
+  <!-- Kafka -> workers (fan-out) -->
+  <path d="M736,280 C790,250 790,205 838,201" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="736" y1="295" x2="838" y2="294" stroke="#334155" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M736,310 C790,345 790,385 838,387" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="800" y="150" font-size="12.5" font-style="italic" fill="#475569" text-anchor="middle">fan-out: cada grupo recebe TODO pedido</text>
+
+  <!-- Payment -> DLT -->
+  <path d="M1005,425 L1005,460" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrRed)"/>
+  <text x="1065" y="448" font-size="11.5" fill="#b91c1c" text-anchor="middle">retry esgotado</text>
+
+  <!-- Rodapé -->
+  <text x="48" y="600" font-size="15" fill="#334155">A API responde na hora publicando um evento; estoque, e-mail e pagamento acontecem</text>
+  <text x="48" y="623" font-size="15" fill="#334155">em paralelo, de forma assíncrona e desacoplada. Adicionar um serviço = novo consumidor,</text>
+  <text x="48" y="646" font-size="15" fill="#334155">sem tocar na API. Falhas têm retry/backoff e Dead Letter Topic.</text>
+
+  <text x="1192" y="690" font-size="12" fill="#94a3b8" text-anchor="end">github.com/leonardobuzzo2/orderflow</text>
+</svg>
+</body>
+</html>

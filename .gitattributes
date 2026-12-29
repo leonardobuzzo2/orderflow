@@ -1,0 +1,5 @@
+# Normaliza fim de linha automaticamente
+* text=auto
+
+# Arquivos binários
+*.png binary
