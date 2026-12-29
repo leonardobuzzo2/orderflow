@@ -2,6 +2,7 @@
 
 > API de pedidos que responde em **milissegundos** publicando um evento no **Apache Kafka**, enquanto o trabalho pesado (estoque, notificação, pagamento) acontece de forma **assíncrona e desacoplada** em *workers* independentes.
 
+[![CI](https://github.com/leonardobuzzo2/orderflow/actions/workflows/ci.yml/badge.svg)](https://github.com/leonardobuzzo2/orderflow/actions/workflows/ci.yml)
 ![.NET](https://img.shields.io/badge/.NET-9.0-512BD4)
 ![Kafka](https://img.shields.io/badge/Apache%20Kafka-KRaft-231F20)
 ![Confluent.Kafka](https://img.shields.io/badge/Confluent.Kafka-2.16-00A3E0)
